@@ -1,5 +1,15 @@
 # Sampark Lens, step by step
 
+**The quick way: one command**
+
+```
+git clone --branch release/qa https://github.com/Sampark-Projects/sampark-lens-sonda.git
+cd sampark-lens-sonda
+sh deploy/deploy.sh
+```
+
+It asks for the website address and the support email, then builds, starts and checks the site. Afterwards do step 5 (HTTPS). The steps below do the same by hand.
+
 **1. Get the code**
 
 ```
