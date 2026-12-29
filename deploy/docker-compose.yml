@@ -1,0 +1,16 @@
+# Fill in deploy/.env first. Run from the root of the repository. See deploy/README.md.
+name: sampark-lens
+services:
+  site:
+    image: sampark-lens-site:${TAG:-latest}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:?Set SITE_URL in deploy/.env}
+        SUPPORT_EMAIL: ${SUPPORT_EMAIL:?Set SUPPORT_EMAIL in deploy/.env}
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
