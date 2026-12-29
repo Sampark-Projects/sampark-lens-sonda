@@ -1,16 +1,41 @@
 # Fill in deploy/.env first. Run from the root of the repository. See deploy/README.md.
+#   docker compose -f deploy/docker-compose.yml up -d --build               the website
+#   docker compose -f deploy/docker-compose.yml run --rm --build packages   the npm package, into deploy/packages
 name: sampark-lens
+x-args: &args
+  SITE_URL: ${SITE_URL:?Set SITE_URL in deploy/.env}
+  SUPPORT_EMAIL: ${SUPPORT_EMAIL:?Set SUPPORT_EMAIL in deploy/.env}
 services:
   site:
     image: sampark-lens-site:${TAG:-latest}
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-      args:
-        SITE_URL: ${SITE_URL:?Set SITE_URL in deploy/.env}
-        SUPPORT_EMAIL: ${SUPPORT_EMAIL:?Set SUPPORT_EMAIL in deploy/.env}
+      args: *args
     ports:
-      - "${PORT:-8080}:8080"
+      # Only this server can reach the port. HTTPS comes from the proxy in front, see deploy/nginx-https.example.conf.
+      - "${BIND:-127.0.0.1}:${PORT:-8080}:8080"
     restart: unless-stopped
     read_only: true
     tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      options: {max-size: 10m, max-file: "3"}
+  packages:
+    profiles: [packages]
+    image: sampark-lens-packages:${TAG:-latest}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: pack
+      args: *args
+    command: [sh, -c, "cp /out/* /packages/ && ls -l /packages"]
+    volumes:
+      - ./packages:/packages

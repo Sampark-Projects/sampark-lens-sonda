@@ -19,6 +19,7 @@ nano deploy/.env
 | `SITE_URL` | Public address, starting with `https://` and without a slash at the end |
 | `SUPPORT_EMAIL` | Address shown for support |
 | `PORT` | Port on this server. The default is 8080 |
+| `BIND` | `127.0.0.1` lets only a proxy on this server reach the site. Use `0.0.0.0` if the proxy runs on another machine, and limit access with your firewall |
 | `TAG` | Version of the image, for example `0.14.0` |
 
 The address and email are built into the pages. After changing them, build again.
@@ -32,43 +33,25 @@ docker compose -f deploy/docker-compose.yml up -d --build
 **4. Check it**
 
 ```
-curl http://localhost:8080/healthz
+sh deploy/check.sh
+docker compose -f deploy/docker-compose.yml ps
 ```
 
-The answer must be `ok`. Then open `/`, `/getting-started` and `/demo.html` in a browser.
+The script must end with `All checks passed.` and the container must show `healthy` after about 30 seconds.
 
-**5. Put HTTPS in front.** Block port 8080 from outside in the firewall. Example for nginx on the same server:
+**5. Put HTTPS in front.** For nginx on the same server:
 
 ```
-server {
-    listen 80;
-    server_name lens.example.com;
-    return 301 https://$host$request_uri;
-}
-server {
-    listen 443 ssl;
-    server_name lens.example.com;
-    ssl_certificate     /etc/ssl/lens/fullchain.pem;
-    ssl_certificate_key /etc/ssl/lens/privkey.pem;
-    add_header Strict-Transport-Security "max-age=31536000" always;
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto https;
-    }
-}
+sudo cp deploy/nginx-https.example.conf /etc/nginx/conf.d/sampark-lens.conf
+sudo nano /etc/nginx/conf.d/sampark-lens.conf   # name, certificate paths, port
+sudo nginx -t && sudo systemctl reload nginx
+sh deploy/check.sh https://lens.example.com     # your own address
 ```
-
-Test and load it with `sudo nginx -t && sudo systemctl reload nginx`.
 
 **6. Build the plugin package for developers**
 
 ```
-set -a; . deploy/.env; set +a
-docker build -f deploy/Dockerfile --target packages \
-  --build-arg SITE_URL="$SITE_URL" --build-arg SUPPORT_EMAIL="$SUPPORT_EMAIL" \
-  --output deploy/packages .
+docker compose -f deploy/docker-compose.yml run --rm --build packages
 ```
 
 This creates `deploy/packages/sampark-lens-0.14.0.tgz`. Developers install it with `npm install -D ./sampark-lens-0.14.0.tgz`. You can also upload it to your private npm registry. Do not publish it to the public npm registry without Ashutosh's approval. Until it is published, the command `npm install -D sampark-lens` shown on the website does not work.
