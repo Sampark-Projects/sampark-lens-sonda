@@ -7,12 +7,34 @@
 Sampark Lens reads the source maps of your finished build and shows how much space each file takes, and why it is there. It
 creates an interactive HTML report for people and a JSON report for scripts.
 
-## Quick start
+This repository contains two things:
 
-Install the package:
+- **The build plugin**, which developers add to their projects
+- **The website**, with the documentation and a demo report. This is what you deploy on a server
+
+## Deploy the website with Docker Compose
+
+You need a Linux server with Git, Docker 24 or newer and Docker Compose v2.
 
 ```bash
-npm install -D sampark-lens
+git clone --branch release/qa https://github.com/Sampark-Projects/sampark-lens-sonda.git
+cd sampark-lens-sonda
+cp deploy/.env.example deploy/.env
+nano deploy/.env                    # set SITE_URL and SUPPORT_EMAIL
+docker compose -f deploy/docker-compose.yml up -d --build
+sh deploy/check.sh                  # must end with "All checks passed."
+```
+
+The website then runs on port 8080 of the server itself. HTTPS, updates and settings are explained in
+[deploy/README.md](deploy/README.md).
+
+## Use the plugin
+
+The plugin is not on the public npm registry yet. Build the package file, then install it in your project:
+
+```bash
+docker compose -f deploy/docker-compose.yml run --rm --build packages
+npm install -D /path/to/deploy/packages/sampark-lens-0.14.0.tgz
 ```
 
 Turn on source maps and add the plugin. For Vite:
