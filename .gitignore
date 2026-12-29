@@ -1,0 +1,17 @@
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+node_modules
+dist
+coverage
+package-lock.json
+
+docs/.vitepress/dist
+docs/.vitepress/cache
+
+.sampark-lens
+packages/sampark-lens/tests/.reports
+*.backup

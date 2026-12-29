@@ -1,0 +1,16 @@
+{
+	"productName": "Sampark Lens",
+	"packageName": "sampark-lens",
+	"tagline": "See what's inside your bundle",
+	"description": "Bundle analyzer for JavaScript and CSS. Reads the source maps of your final build and shows what takes up space.",
+	"company": "Sampark Softwares Pvt Ltd",
+	"footer": "A product by Sampark Softwares Pvt Ltd",
+	"licensesLabel": "Open-source licenses",
+	"website": "https://TODO_WEBSITE",
+	"repository": "https://github.com/TODO_GITHUB_ORG/sampark-lens",
+	"email": "TODO_EMAIL",
+	"colors": {
+		"primary": "#1E3A8A",
+		"accent": "#F97316"
+	}
+}

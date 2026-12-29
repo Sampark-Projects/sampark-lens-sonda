@@ -1,0 +1,48 @@
+{
+	"name": "playground-angular-cli",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"ng": "ng",
+		"start": "ng serve",
+		"build": "pnpm run build:angular-cli && pnpm run build:subproject && pnpm run sampark-lens",
+		"build:angular-cli": "ng build angular-cli",
+		"build:subproject": "ng build subproject",
+		"watch": "ng build --watch --configuration development",
+		"serve:ssr:angular-cli": "node dist/angular-cli/server/server.mjs",
+		"serve:ssr:subproject": "node dist/subproject/server/server.mjs",
+		"sampark-lens": "sampark-lens-angular --projects=angular-cli --format=html"
+	},
+	"dependencies": {
+		"@angular/animations": "^22.0.5",
+		"@angular/common": "^22.0.5",
+		"@angular/compiler": "^22.0.5",
+		"@angular/core": "^22.0.5",
+		"@angular/forms": "^22.0.5",
+		"@angular/platform-browser": "^22.0.5",
+		"@angular/platform-browser-dynamic": "^22.0.5",
+		"@angular/platform-server": "^22.0.5",
+		"@angular/router": "^22.0.5",
+		"@angular/ssr": "^22.0.5",
+		"express": "^5.2.1",
+		"rxjs": "~7.8.2",
+		"tslib": "^2.8.1",
+		"zone.js": "~0.16.2"
+	},
+	"devDependencies": {
+		"@angular/build": "^22.0.5",
+		"@angular/cli": "^22.0.5",
+		"@angular/compiler-cli": "^22.0.5",
+		"@types/express": "^5.0.6",
+		"@types/jasmine": "~6.0.0",
+		"@types/node": "^26.1.0",
+		"jasmine-core": "~6.3.0",
+		"karma": "~6.4.4",
+		"karma-chrome-launcher": "~3.2.0",
+		"karma-coverage": "~2.2.1",
+		"karma-jasmine": "~5.1.0",
+		"karma-jasmine-html-reporter": "~2.2.0",
+		"sampark-lens": "workspace:^",
+		"typescript": "~6.0.3"
+	}
+}
