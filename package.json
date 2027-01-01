@@ -16,7 +16,7 @@
 		"docs:preview": "vitepress preview docs"
 	},
 	"devDependencies": {
-		"@changesets/changelog-git": "^0.2.1",
+		"@changesets/changelog-git": "^1.0.1",
 		"@changesets/cli": "^2.31.0",
 		"@types/node": "^26.1.0",
 		"clean-package": "^2.2.0",
