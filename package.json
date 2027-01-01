@@ -17,7 +17,7 @@
 	},
 	"devDependencies": {
 		"@changesets/changelog-git": "^0.2.1",
-		"@changesets/cli": "^2.31.0",
+		"@changesets/cli": "^3.2.0",
 		"@types/node": "^26.1.0",
 		"clean-package": "^2.2.0",
 		"medium-zoom": "^1.1.0",
