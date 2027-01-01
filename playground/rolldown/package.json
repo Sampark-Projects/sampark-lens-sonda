@@ -11,7 +11,7 @@
 		"ckeditor5": "^48.3.0"
 	},
 	"devDependencies": {
-		"rolldown": "1.1.4",
+		"rolldown": "1.6.0",
 		"sampark-lens": "workspace:^",
 		"sampark-unplugin-sourcemaps": "workspace:^"
 	}

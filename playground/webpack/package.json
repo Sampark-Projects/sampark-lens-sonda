@@ -12,12 +12,12 @@
 	},
 	"devDependencies": {
 		"@types/webpack": "^5.28.5",
-		"css-loader": "^7.1.4",
+		"css-loader": "^7.1.5",
 		"css-minimizer-webpack-plugin": "^8.0.0",
 		"mini-css-extract-plugin": "^2.10.2",
 		"sampark-lens": "workspace:^",
 		"sampark-unplugin-sourcemaps": "workspace:^",
-		"webpack": "^5.108.3",
+		"webpack": "^5.114.5",
 		"webpack-cli": "^7.1.0"
 	}
 }
